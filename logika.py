@@ -1,4 +1,7 @@
-def logika_aplikacji(x):
-    return 0
+def logika_aplikacji():
+    print(1, end='')
+    print(2, end='')
+    print(3, end='')
 
-print(logika_aplikacji(5))
+
+logika_aplikacji()
