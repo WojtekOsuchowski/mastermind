@@ -9,10 +9,20 @@ def logika_aplikacji():
             wynik_gracza = input("\nWpisz swoją odpowiedź składającą się z 5 cyfr: ")
         tab_pozycja = [False, False, False, False, False] # wyzerowanie pozycji
         licznik_prob += 1
-        for i in range(len(poprawny_wynik)): # przejście po wszystkich elementach tabeli
+        for i in range(len(poprawny_wynik)): # przejście po wszystkich elementach tabeli i sprawdzenie czy jest na dobrej pozycji
             if wynik_gracza[i] == poprawny_wynik[i]: # poprawna pozycja
                 tab_pozycja[i] = True # zmiana w tabeli z pozycjami
-                print(f"{wynik_gracza[i]} - dobra pozycja") # wypisanie, że pozycja jest w dobrym miejscu
+                print(f"{wynik_gracza[i]} - dobra pozycja")# wypisanie, że pozycja jest w dobrym miejscu
+                continue
+            else:
+                inna_pozycja = False
+                for j in range(len(tab_pozycja)):
+                    if not tab_pozycja[j]:
+                        if i != j and wynik_gracza[i] == poprawny_wynik[j]:
+                            inna_pozycja = True
+                            break
+                if inna_pozycja: print(f"{wynik_gracza[i]} - zła pozycja, ale dobra liczba")
+                else:print(f"{wynik_gracza[i]} - zła pozycja")
 
 
     print(f"\n===============================\nGRATULACJE WYGRAŁEŚ!!!!!!\nIlość prób: {licznik_prob}\nPoprawny wynik to: {wynik_gracza}\n===============================") # Komunikat o wygranej po wyjściu ze wszystkich pętli
